@@ -1,0 +1,307 @@
+---
+// Hero.astro
+// Imagen de fondo: colocá tu foto en public/images/hero-bg.jpg
+---
+
+<section class="hero">
+
+  <!-- Imagen de fondo -->
+  <div class="hero__bg">
+    <img
+      src="/images/hero-bg.jpg"
+      alt="Las Eulalias Aromas"
+      class="hero__img"
+    />
+    <div class="hero__overlay"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="hero__content container">
+
+    <p class="section-label anim-fade-up">
+      <span class="gold-line"></span>
+      Nueva Colección
+    </p>
+
+    <h1 class="hero__title anim-fade-up anim-delay-1">
+      El perfume<br />
+      <em>que se queda</em><br />
+      en tu ropa
+    </h1>
+
+    <p class="hero__subtitle anim-fade-up anim-delay-2">
+      Fragancias textiles de larga duración.<br />
+      Diseñadas para vivir en cada fibra.
+    </p>
+
+    <div class="hero__actions anim-fade-up anim-delay-3">
+      <a href="#coleccion" class="btn-primary">Ver colección</a>
+      <a href="#nosotros" class="hero__link">
+        Conocé Las Eulalias
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="hero__scroll anim-fade-up anim-delay-4">
+    <span class="hero__scroll-line"></span>
+    <span class="hero__scroll-label">Scroll</span>
+  </div>
+
+  <!-- Franja inferior con datos clave -->
+  <div class="hero__strip">
+    <div class="container">
+      <ul class="hero__strip-list">
+        <li class="hero__strip-item">
+          <span class="hero__strip-num">100%</span>
+          <span class="hero__strip-desc">Libre de alcohol</span>
+        </li>
+        <li class="hero__strip-divider"></li>
+        <li class="hero__strip-item">
+          <span class="hero__strip-num">+30</span>
+          <span class="hero__strip-desc">Aromas disponibles</span>
+        </li>
+        <li class="hero__strip-divider"></li>
+        <li class="hero__strip-item">
+          <span class="hero__strip-num">72h</span>
+          <span class="hero__strip-desc">De duración en tela</span>
+        </li>
+        <li class="hero__strip-divider"></li>
+        <li class="hero__strip-item">
+          <span class="hero__strip-num">Envío</span>
+          <span class="hero__strip-desc">A todo el país</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  /* ─── Hero base ───────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ─── Fondo ───────────────────────────────────────────── */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    animation: heroZoom 8s ease forwards;
+  }
+
+  @keyframes heroZoom {
+    to { transform: scale(1); }
+  }
+
+  /* Degradado oscuro sobre la imagen */
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        rgba(224, 213, 192, 0.90) 0%,
+        rgba(224, 213, 192, 0.58) 55%,
+        rgba(224, 213, 192, 0.15) 100%
+      ),
+      linear-gradient(
+        to top,
+        rgba(224, 213, 192, 0.97) 0%,
+        transparent 40%
+      );
+  }
+
+  /* ─── Contenido ───────────────────────────────────────── */
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: 8rem;
+    padding-bottom: 10rem;
+    max-width: var(--max-width);
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: var(--color-gold);
+  }
+
+  .hero__subtitle {
+    font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+    color: var(--color-muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 32ch;
+  }
+
+  /* ─── Acciones ────────────────────────────────────────── */
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    transition: color var(--transition), gap var(--transition);
+  }
+
+  .hero__link:hover {
+    color: var(--color-gold);
+    gap: 0.8rem;
+  }
+
+  /* ─── Scroll indicator ────────────────────────────────── */
+  .hero__scroll {
+    position: absolute;
+    bottom: 7rem;
+    right: var(--section-px);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--color-gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50%       { opacity: 0.4; transform: scaleY(0.7); }
+  }
+
+  .hero__scroll-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── Franja inferior ─────────────────────────────────── */
+  .hero__strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    background: rgba(224, 213, 192, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--color-border);
+    padding-block: 1.25rem;
+  }
+
+  .hero__strip-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__strip-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    text-align: center;
+  }
+
+  .hero__strip-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--color-gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .hero__strip-desc {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .hero__strip-divider {
+    width: 1px;
+    height: 2rem;
+    background: var(--color-border);
+    flex-shrink: 0;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero__content {
+      padding-top: 7rem;
+      padding-bottom: 12rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2.5rem, 10vw, 3.5rem);
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
+    .hero__overlay {
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(224, 213, 192, 0.4) 0%,
+          rgba(224, 213, 192, 0.78) 60%,
+          rgba(224, 213, 192, 0.97) 100%
+        );
+    }
+
+    .hero__strip-divider {
+      display: none;
+    }
+
+    .hero__strip-list {
+      gap: 1.25rem;
+    }
+  }
+</style>

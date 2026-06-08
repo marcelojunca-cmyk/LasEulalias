@@ -1,0 +1,240 @@
+---
+// BannerPromo.astro
+// Imagen de fondo: public/images/banner-promo.jpg
+---
+
+<section class="banner-promo">
+
+  <!-- Fondo -->
+  <div class="banner-promo__bg">
+    <img
+      src="/images/banner-promo.jpg"
+      alt="Velour promoción"
+      class="banner-promo__img"
+      loading="lazy"
+    />
+    <div class="banner-promo__overlay"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="banner-promo__content container">
+
+    <div class="banner-promo__inner">
+
+      <p class="section-label">
+        <span class="gold-line"></span>
+        Oferta especial
+      </p>
+
+      <h2 class="banner-promo__title">
+        Llevá 3 y pagá 2
+      </h2>
+
+      <p class="banner-promo__text">
+        En toda la línea textil. Armá tu kit de fragancias<br />
+        favoritas con el mejor precio.
+      </p>
+
+      <div class="banner-promo__actions">
+        <a href="#coleccion" class="btn-solid">Aprovechar oferta</a>
+
+        <!-- Cuenta regresiva -->
+        <div class="banner-promo__countdown">
+          <span class="banner-promo__countdown-label">Termina en</span>
+          <div class="banner-promo__timer">
+            <div class="timer-block">
+              <span class="timer-num" id="timer-h">00</span>
+              <span class="timer-label">Hs</span>
+            </div>
+            <span class="timer-sep">:</span>
+            <div class="timer-block">
+              <span class="timer-num" id="timer-m">00</span>
+              <span class="timer-label">Min</span>
+            </div>
+            <span class="timer-sep">:</span>
+            <div class="timer-block">
+              <span class="timer-num" id="timer-s">00</span>
+              <span class="timer-label">Seg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  // Cuenta regresiva — 48 horas desde que carga la página
+  // Para una fecha fija, reemplazá `end` con: new Date('2025-12-31T23:59:59')
+  const end = new Date(Date.now() + 48 * 60 * 60 * 1000);
+
+  function pad(n: number) {
+    return String(n).padStart(2, '0');
+  }
+
+  function tick() {
+    const diff = end.getTime() - Date.now();
+    if (diff <= 0) return;
+
+    const h  = Math.floor(diff / 3600000);
+    const m  = Math.floor((diff % 3600000) / 60000);
+    const s  = Math.floor((diff % 60000) / 1000);
+
+    const elH = document.getElementById('timer-h');
+    const elM = document.getElementById('timer-m');
+    const elS = document.getElementById('timer-s');
+
+    if (elH) elH.textContent = pad(h);
+    if (elM) elM.textContent = pad(m);
+    if (elS) elS.textContent = pad(s);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+<style>
+  /* ─── Sección ─────────────────────────────────────────── */
+  .banner-promo {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* ─── Fondo ───────────────────────────────────────────── */
+  .banner-promo__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .banner-promo__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.5) saturate(0.7);
+  }
+
+  .banner-promo__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(224, 213, 192, 0.96) 0%,
+      rgba(224, 213, 192, 0.68) 60%,
+      rgba(224, 213, 192, 0.2) 100%
+    );
+  }
+
+  /* ─── Contenido ───────────────────────────────────────── */
+  .banner-promo__content {
+    position: relative;
+    z-index: 1;
+    padding-block: 5rem;
+  }
+
+  .banner-promo__inner {
+    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .banner-promo__title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--color-text);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+
+  .banner-promo__text {
+    font-size: 0.95rem;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+
+  /* ─── Acciones ────────────────────────────────────────── */
+  .banner-promo__actions {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── Cuenta regresiva ────────────────────────────────── */
+  .banner-promo__countdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .banner-promo__countdown-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .banner-promo__timer {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .timer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  .timer-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color-gold);
+    line-height: 1;
+    min-width: 2.5ch;
+    text-align: center;
+  }
+
+  .timer-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .timer-sep {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-border);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .banner-promo {
+      min-height: auto;
+    }
+
+    .banner-promo__overlay {
+      background: rgba(224, 213, 192, 0.92);
+    }
+
+    .banner-promo__actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+  }
+</style>
